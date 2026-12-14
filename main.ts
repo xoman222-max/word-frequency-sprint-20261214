@@ -22,8 +22,12 @@
 
 const fs = require('node:fs');
 
-const inputName = fs.readdirSync('/input')[0];
-const buf = fs.readFileSync('/input/' + inputName);
+// The grader mounts the case at /input and /output and names those
+// directories in the environment; fall back to the mount points.
+const inputDir = process.env.MAKEFUN_INPUT_DIR || '/input';
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const inputName = fs.readdirSync(inputDir)[0];
+const buf = fs.readFileSync(inputDir + '/' + inputName);
 const n = buf.length;
 
 // Direct counts for 1-3 letter words: index by base-26 value with an
@@ -207,6 +211,6 @@ out.sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1));
 
 const id = inputName.endsWith('.in') ? inputName.slice(0, -3) : inputName;
 fs.writeFileSync(
-  '/output/' + id + '.out',
+  outputDir + '/' + id + '.out',
   out.length ? out.map(([w, c]) => w + ' ' + c).join('\n') + '\n' : ''
 );
